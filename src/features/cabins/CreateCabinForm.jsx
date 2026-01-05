@@ -8,31 +8,31 @@ import FileInput from "../../ui/FileInput";
 import Textarea from "../../ui/Textarea";
 import FormRow from "../../ui/FormRow";
 import { useCreateCabin } from "./useCreateCabin";
-import { useEditCabin } from "./useEditCabin";
+import { useUpdateCabin } from "./useUpdateCabin";
 
 CreateCabinForm.propTypes = {
-  cabinToEdit: PropTypes.object,
+  cabinToUpdate: PropTypes.object,
 };
 
-function CreateCabinForm({ cabinToEdit = {} }) {
+function CreateCabinForm({ cabinToUpdate = {} }) {
   const { isCreating, createCabin } = useCreateCabin();
-  const { isEditing, editCabin } = useEditCabin();
-  const isWorking = isCreating || isEditing;
+  const { isUpdating, updateCabin } = useUpdateCabin();
+  const isWorking = isCreating || isUpdating;
 
-  const { id: editID, ...editValues } = cabinToEdit;
-  const isEditSession = Boolean(editID);
+  const { id: updateID, ...updateValues } = cabinToUpdate;
+  const isUpdateSession = Boolean(updateID);
 
   const { register, handleSubmit, reset, getValues, formState } = useForm({
-    defaultValues: isEditSession ? editValues : {},
+    defaultValues: isUpdateSession ? updateValues : {},
   });
   const { errors } = formState;
 
   function onSubmit(data) {
     const image = typeof data.image === "string" ? data.image : data.image[0];
 
-    if (isEditSession)
-      editCabin(
-        { newCabinData: { ...data, image }, id: editID },
+    if (isUpdateSession)
+      updateCabin(
+        { newCabinData: { ...data, image }, id: updateID },
         {
           onSuccess: () => reset(),
         }
@@ -123,7 +123,7 @@ function CreateCabinForm({ cabinToEdit = {} }) {
           accept="image/*"
           disabled={isWorking}
           {...register("image", {
-            required: isEditSession ? false : "This field is required",
+            required: isUpdateSession ? false : "This field is required",
           })}
         />
       </FormRow>
@@ -135,8 +135,8 @@ function CreateCabinForm({ cabinToEdit = {} }) {
         </Button>
         <Button disabled={isWorking}>
           {isWorking
-            ? `${isEditSession ? "Editing" : "Creating"} cabin...`
-            : `${isEditSession ? "Edit" : "Create New"} Cabin`}
+            ? `${isUpdateSession ? "Updating" : "Creating"} cabin...`
+            : `${isUpdateSession ? "Update" : "Create New"} Cabin`}
         </Button>
       </FormRow>
     </Form>
