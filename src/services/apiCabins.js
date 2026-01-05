@@ -11,38 +11,51 @@ export async function getCabins() {
   return data;
 }
 
-export async function createCabins(newCabin) {
-  const imageName = `${Math.random()}-${newCabin.image.name}`.replaceAll("/", "");
-  const imagePath = `${supabaseUrl}/storage/v1/object/public/cabin-images/${imageName}`;
-  // https://xqtgjzwfmzdmmrwjrvkq.supabase.co/storage/v1/object/public/cabin-images/cabin-001.jpg
+export async function createEditCabins(newCabin, id) {
+  const hasImagePath = newCabin.image?.startsWith?.(supabaseUrl);
 
-  // 1. Create cabin
-  const { data, error } = await supabase
-    .from("cabins")
-    .insert([{ ...newCabin, image: imagePath }])
-    .select();
+  const imageName = `${Math.random()}-${newCabin.image.name}`.replaceAll(
+    "/",
+    ""
+  );
+  const imagePath = hasImagePath
+    ? newCabin.image
+    : `${supabaseUrl}/storage/v1/object/public/cabin-images/${imageName}`;
+
+  // 1. Create/edit cabin
+  let query = supabase.from("cabins");
+
+  // A) CREATE
+  if (!id) query = query.insert([{ ...newCabin, image: imagePath }]);
+
+  //B) EDIT
+  if (id) query = query.update({ ...newCabin, image: imagePath }).eq("id", id);
+
+  const { data, error } = await query.select().single();
 
   if (error) {
     console.log(error);
     throw new Error("Cabins could not be created");
   }
 
+  if (hasImagePath) return data;
+
   // 2. Upload Image
-  const { error: storageError } = await supabase
-    .storage
-    .from('cabin-images')
+  const { error: storageError } = await supabase.storage
+    .from("cabin-images")
     .upload(imageName, newCabin.image, {
-      cacheControl: '3600',
-      upsert: false
-    })
+      cacheControl: "3600",
+      upsert: false,
+    });
 
   // 3. Delete the cabon if there was an error in image error
   if (storageError) {
     await deleteCabins(data.id);
     console.log(storageError);
-    throw new Error("Cabins im age could not be uploaded and the cabin was not created.");
+    throw new Error(
+      "Cabins im age could not be uploaded and the cabin was not created."
+    );
   }
-
 
   return data;
 }
