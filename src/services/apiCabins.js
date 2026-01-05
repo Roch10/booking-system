@@ -11,7 +11,7 @@ export async function getCabins() {
   return data;
 }
 
-export async function createEditCabins(newCabin, id) {
+export async function createEditCabin(newCabin, id) {
   const hasImagePath = newCabin.image?.startsWith?.(supabaseUrl);
 
   const imageName = `${Math.random()}-${newCabin.image.name}`.replaceAll(
@@ -50,7 +50,7 @@ export async function createEditCabins(newCabin, id) {
 
   // 3. Delete the cabon if there was an error in image error
   if (storageError) {
-    await deleteCabins(data.id);
+    await deleteCabin(data.id);
     console.log(storageError);
     throw new Error(
       "Cabins im age could not be uploaded and the cabin was not created."
@@ -60,7 +60,7 @@ export async function createEditCabins(newCabin, id) {
   return data;
 }
 
-export async function deleteCabins(id) {
+export async function deleteCabin(id) {
   const { data, error } = await supabase.from("cabins").delete().eq("id", id);
 
   if (error) {
