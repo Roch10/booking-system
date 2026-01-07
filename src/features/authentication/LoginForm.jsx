@@ -19,7 +19,15 @@ function LoginForm() {
 
     if (!email || !password) IoMdReturnLeft;
 
-    login({ email, password });
+    login(
+      { email, password },
+      {
+        onError: () => {
+          setEmail("");
+          setPassword("");
+        },
+      }
+    );
   }
 
   return (
