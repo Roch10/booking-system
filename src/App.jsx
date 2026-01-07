@@ -14,6 +14,7 @@ import Login from "./pages/Login";
 import PgaeNotFound from "./pages/PageNotFound";
 import AppLayout from "./ui/AppLayout";
 import Booking from "./pages/Booking";
+import CheckIn from "./pages/CheckIn";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -41,7 +42,8 @@ function App() {
             <Route path="users" element={<Users />} />
             <Route path="settings" element={<Settings />} />
             <Route path="account" element={<Account />} />
-            <Route path="booking/:bookingId" element={<Booking />} />
+            <Route path="bookings/:bookingId" element={<Booking />} />
+            <Route path="checkin/:bookingId" element={<CheckIn />} />
           </Route>
           <Route path="login" element={<Login />} />
           <Route path="*" element={<PgaeNotFound />} />
