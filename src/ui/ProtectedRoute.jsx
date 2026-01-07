@@ -24,8 +24,6 @@ function ProtectedRoute({ children }) {
 
   // 2. If there is NO authenticated user, redirect to login page
   useEffect(() => {
-    console.log("isLoading", isLoading);
-    console.log("isAuthenticated", isAuthenticated);
     if (!isAuthenticated && !isLoading) navigate("/login");
   }, [isAuthenticated, isLoading, navigate]);
 
