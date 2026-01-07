@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import PropTypes from "prop-types";
 import { format, isToday } from "date-fns";
 
 import Tag from "../../ui/Tag";
@@ -33,6 +34,10 @@ const Amount = styled.div`
   font-family: "Sono";
   font-weight: 500;
 `;
+
+BookingRow.propTypes = {
+  booking: PropTypes.object,
+};
 
 function BookingRow({
   booking: {
