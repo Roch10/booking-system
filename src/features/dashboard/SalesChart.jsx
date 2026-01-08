@@ -9,18 +9,12 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { eachDayOfInterval, format, isSameDay, subDays } from "date-fns";
 
 import DashboardBox from "./DashboardBox";
 import Heading from "../../ui/Heading";
 
 import { useDarkMode } from "../../context/DarkModeContext";
-import {
-  eachDayOfInterval,
-  format,
-  isDate,
-  isSameDay,
-  subDays,
-} from "date-fns";
 
 const StyledSalesChart = styled(DashboardBox)`
   grid-column: 1 / -1;
@@ -73,7 +67,10 @@ function SalesChart({ bookings, numDays }) {
 
   return (
     <StyledSalesChart>
-      <Heading as="h2">Sales</Heading>
+      <Heading as="h2">
+        Sales from {format(allDates.at(0), "MMM dd yyyy")} &mdash;{" "}
+        {format(allDates.at(-1), "MMM dd yyyy")}
+      </Heading>
 
       <ResponsiveContainer height={300} width="100%">
         <AreaChart data={data}>
